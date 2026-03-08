@@ -16,26 +16,23 @@
   group: 
 CMD*/
 
-let adminId = Bot.getProperty("single_admin_id");
-if (user.telegramid != Number(adminId)) {
-  return Bot.sendMessage("Admin access denied!");
+if(user.telegramid != Bot.getProperty("single_admin_id")){
+  return Api.sendMessage({text:"❌ You are not authorized!"});
 }
 
-// ---------- KEYBOARD ----------
-
-Api.sendMessage({
+Api.sendPhoto({
   chat_id: chat.chatid,
-  text: "👇 Choose an option:",
+  photo: "https://t.me/bssbsjbsj/17", // <-- replace this with your image URL
+  caption: "⚙  ᴀᴅᴍɪɴ ᴘᴀɴᴇʟ\n\nᴡᴇʟᴄᴏᴍᴇ ᴀᴅᴍɪɴ! ᴘʟᴇᴀsᴇ ᴄʜᴏᴏsᴇ ᴏᴘᴛɪᴏɴ ᴛᴏ ᴀᴄᴄᴇss ᴘᴀɴᴇʟ..",
   reply_markup: {
-    keyboard: [
-      [{ text: "💰 Add Balance", style: "primary" }, { text: "➖ Remove Balance", style: "success" }],
-      [{ text: "🏷️ Set UPI ID", style: "success" }, { text: "📝 Set QR Image", style: "primary" }],
-      
-      [
-        { text: "📦 Add Stock", style: "danger" },
-        { text: "💸 Price manage", style: "danger" }
-      ]
-    ],
-    resize_keyboard: true
+    inline_keyboard: [
+      [{text:"➕ Add Package", callback_data:"add_package", style: "danger"}],
+      [{text:"📢 BroadCast", callback_data:"/bdcst", style: "danger"}],
+      [{text:"💰 Add Balance", callback_data:"/addbalance", style: "danger"}],
+      [{text:"🎁 Referral System", callback_data:"/ref_s", style: "success"}],
+      [{text:"📦 Remove Package", callback_data:"/removepkg", style: "success"}],
+      [{text:"➖ Cut Balance", callback_data:"/cutb", style: "success"}],
+      [{text:"⬅ Back", callback_data:"/start", style: "primary"}]
+    ]
   }
-})
+});

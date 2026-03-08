@@ -1,5 +1,5 @@
-# AimCrmDem_bot - chat bot
-It is repository for chat bot: [@AimCrmDem_bot](https://t.me/AimCrmDem_bot)
+# CodeFatherRobot - chat bot
+It is repository for chat bot: [@CodeFatherRobot](https://t.me/CodeFatherRobot)
 
 ## What it is?
 This repository can be imported to [Bots.Business](https://bots.business) as a worked chat bot.
